@@ -13,15 +13,14 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/jobs")
-@CrossOrigin(origins = "http://localhost:5173",
-        originPatterns = "https://distributed-job-scheduler-12i1.vercel.app")
+@CrossOrigin(origins = "http://localhost:5173", originPatterns = "https://distributed-job-scheduler-i282.vercel.app")
 @RequiredArgsConstructor
 public class JobController {
     private final JobService jobService;
     private final JobClaimService jobClaimService;
 
     @PostMapping
-    public Job createJob(@RequestBody CreateJobRequest request){
+    public Job createJob(@RequestBody CreateJobRequest request) {
         Job job = new Job();
 
         job.setName(request.getName());
@@ -33,24 +32,24 @@ public class JobController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> cancelJob(@PathVariable Long id){
+    public ResponseEntity<String> cancelJob(@PathVariable Long id) {
         boolean cancelled = jobClaimService.cancelJob(id);
 
-        if(cancelled){
+        if (cancelled) {
             return ResponseEntity.ok("Job " + id + " cancelled successfully");
         }
 
         return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body("Job "+ id + " can not be cancelled. It may already be completed, dead, or cancelled.");
+                .body("Job " + id + " can not be cancelled. It may already be completed, dead, or cancelled.");
     }
 
     @GetMapping("/{id}")
-    public Job getJobById(@PathVariable Long id){
+    public Job getJobById(@PathVariable Long id) {
         return jobService.getJob(id);
     }
 
     @GetMapping
-    public List<Job> getAllJobs(){
+    public List<Job> getAllJobs() {
         return jobService.getAllJobs();
     }
 }

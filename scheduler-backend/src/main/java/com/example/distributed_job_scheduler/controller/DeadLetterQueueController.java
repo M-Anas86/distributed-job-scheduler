@@ -11,33 +11,29 @@ import java.util.List;
 @RestController
 @RequestMapping("/jobs")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:5173",
-        originPatterns = "https://distributed-job-scheduler-12i1.vercel.app")
+@CrossOrigin(origins = "http://localhost:5173", originPatterns = "https://distributed-job-scheduler-i282.vercel.app")
 public class DeadLetterQueueController {
 
-    private final DeadLetterQueueService deadLetterQueueService;
+        private final DeadLetterQueueService deadLetterQueueService;
 
-    @GetMapping("/dead")
-    public ResponseEntity<List<Job>> getDeadJobs() {
+        @GetMapping("/dead")
+        public ResponseEntity<List<Job>> getDeadJobs() {
 
-        return ResponseEntity.ok(
-                deadLetterQueueService.getDeadJobs()
-        );
-    }
-
-    @PostMapping("/{id}/retry")
-    public ResponseEntity<String> retryDeadJob(
-            @PathVariable Long id) {
-
-        boolean requeued =
-                deadLetterQueueService.requeueDeadJob(id);
-
-        if (!requeued) {
-            return ResponseEntity.notFound().build();
+                return ResponseEntity.ok(
+                                deadLetterQueueService.getDeadJobs());
         }
 
-        return ResponseEntity.ok(
-                "Job " + id + " moved from DEAD to PENDING"
-        );
-    }
+        @PostMapping("/{id}/retry")
+        public ResponseEntity<String> retryDeadJob(
+                        @PathVariable Long id) {
+
+                boolean requeued = deadLetterQueueService.requeueDeadJob(id);
+
+                if (!requeued) {
+                        return ResponseEntity.notFound().build();
+                }
+
+                return ResponseEntity.ok(
+                                "Job " + id + " moved from DEAD to PENDING");
+        }
 }
