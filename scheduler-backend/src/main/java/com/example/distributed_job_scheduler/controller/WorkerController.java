@@ -9,7 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/workers")
-@CrossOrigin(origins = "http://localhost:5173", originPatterns = "https://distributed-job-scheduler-i282.vercel.app")
+@CrossOrigin(origins = "http://localhost:5173", originPatterns = "https://distributed-job-scheduler-dz8h-ten.vercel.app")
 @RequiredArgsConstructor
 public class WorkerController {
 
